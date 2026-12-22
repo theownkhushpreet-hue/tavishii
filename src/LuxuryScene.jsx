@@ -9,7 +9,13 @@ export default function LuxuryScene({ variant = 'hero' }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(0, 0, 7.2);
-    let renderer;\n    try {\n      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });\n    } catch (error) {\n      host.classList.add('scene-fallback');\n      return () => host.classList.remove('scene-fallback');\n    }
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+    } catch (error) {
+      host.classList.add('scene-fallback');
+      return () => host.classList.remove('scene-fallback');
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
