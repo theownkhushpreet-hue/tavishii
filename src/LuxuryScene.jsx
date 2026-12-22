@@ -57,5 +57,5 @@ export default function LuxuryScene({ variant = 'hero' }) {
     const observer=new ResizeObserver(resize);observer.observe(host);
     return ()=>{cancelAnimationFrame(raf);observer.disconnect();host.removeEventListener('pointermove',onMove);renderer.dispose();host.innerHTML='';scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});};
   },[variant]);
-  return <div className={'luxury-scene '+variant} ref={mount} aria-label="Interactive 3D couture sculpture" role="img"/>;
+  return <div className={'luxury-scene scene-'+variant} ref={mount} aria-label="Interactive 3D couture sculpture" role="img"/>;
 }
