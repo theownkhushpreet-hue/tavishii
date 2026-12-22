@@ -9,7 +9,7 @@ export default function LuxuryScene({ variant = 'hero' }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(0, 0, 7.2);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    let renderer;\n    try {\n      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });\n    } catch (error) {\n      host.classList.add('scene-fallback');\n      return () => host.classList.remove('scene-fallback');\n    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -55,7 +55,7 @@ export default function LuxuryScene({ variant = 'hero' }) {
     const animate=()=>{raf=requestAnimationFrame(animate);frame+=0.006;group.rotation.y+=(pointerX+Math.sin(frame*.7)*.12-group.rotation.y)*.025;group.rotation.x+=(pointerY+Math.cos(frame*.55)*.08-group.rotation.x)*.025;ring.rotation.z=frame*.22;beads.rotation.z=-frame*.16;renderer.render(scene,camera);};
     animate();
     const observer=new ResizeObserver(resize);observer.observe(host);
-    return ()=>{cancelAnimationFrame(raf);observer.disconnect();host.removeEventListener('pointermove',onMove);renderer.dispose();host.innerHTML='';scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});};
+    return ()=>{cancelAnimationFrame(raf);observer.disconnect();host.removeEventListener('pointermove',onMove);renderer.dispose();renderer.forceContextLoss();host.innerHTML='';scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});};
   },[variant]);
   return <div className={'luxury-scene scene-'+variant} ref={mount} aria-label="Interactive 3D couture sculpture" role="img"/>;
 }
