@@ -1,18 +1,23 @@
 # THE PINK EDIT
 
-A responsive fashion, dance and lifestyle editorial website for Tavishia Anand.
+Luxury-inspired editorial website for Tavishia Anand, focused on fashion, dance and lifestyle.
 
-## Development
-- Install dependencies: `npm install`
-- Start local development: `npm run dev`
-- Create production build: `npm run build`
+## Stack
+- React + Vite
+- Three.js for interactive, procedural 3D sculptures (no personal photo assets)
+- Responsive editorial layout
 
-## Current implementation
-- Responsive editorial landing page and navigation
-- Fashion, dance and lifestyle sections
-- Journal list with a local-preview creator workspace
-- Contact form interaction (demo only; no messages are transmitted)
-- No uploaded personal photographs or image assets are included
+## Local development
+```bash
+npm install
+npm run dev
+npm run build
+```
 
-## Before production
-Creator authentication, persistent content storage, Instagram content integration, and contact-form delivery need to be connected to secure services. The creator login is intentionally not presented as secure authentication, and the preview workspace is not private or persistent.
+## Deployment
+The GitHub Actions workflow builds the Vite app and deploys `dist` to GitHub Pages. The repository's Pages setting must allow GitHub Actions deployment.
+
+Expected site URL: https://theownkhushpreet-hue.github.io/tavishii/
+
+## Important production setup
+Creator authentication, persistent journal publishing, Instagram API integration and contact-form delivery are not connected yet. The visible creator workspace is a local preview, not a secure private dashboard. No photos uploaded by the user are included.
